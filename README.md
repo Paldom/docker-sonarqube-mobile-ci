@@ -13,7 +13,7 @@ The free edition of SonarQube analyses Java and Kotlin, but not Swift or Objecti
 git clone https://github.com/Paldom/docker-sonarqube-mobile-ci.git
 cd docker-sonarqube-mobile-ci
 docker build -t sonarqube-mobile .
-docker run -d --name sonarqube -p 127.0.0.1:9000:9000 sonarqube-mobile
+docker run -d --name sonarqube -p 127.0.0.1:9000:9000 -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true sonarqube-mobile
 ```
 
 Open http://localhost:9000, sign in with `admin` / `admin`, change the password and create a token under *My Account > Security*.
@@ -54,8 +54,8 @@ SonarQube releases a new version every month and supports only the newest one. T
 
 ## Coming from the old image
 
-- There is no branch or pull request analysis any more. The [community branch plugin](https://github.com/mc1arke/sonarqube-community-branch-plugin) has its own images.
+- There is no branch or pull request analysis any more. The [community branch plugin](https://github.com/mc1arke/sonarqube-community-branch-plugin) has its own images, without Swift analysis.
 - Checkstyle, PMD, SpotBugs, detekt, YAML and mutation analysis plugins are gone. SonarQube can [import reports](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/importing-external-issues/external-analyzer-reports) from most of these tools.
 - Swift rules come from sonar-apple, so old Swift quality profiles do not carry over.
 - An old SonarScanner may be refused by the new server. I have not tested old versions.
-- To keep your data, back up the database and follow Sonar's [update path](https://docs.sonarsource.com/sonarqube-community-build/server-update-and-maintenance/update/determine-path).
+- To keep your data, back up the database, leave the old `extensions` volume behind and follow Sonar's [update path](https://docs.sonarsource.com/sonarqube-community-build/server-update-and-maintenance/update/determine-path).
